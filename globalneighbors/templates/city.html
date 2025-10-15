@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{ city.name }}</title>
+  </head>
+  <body>
+    <a href="/"
+       title="back to Global Niehgbors">Home</a>
+
+    <h1>{{ city.name }}</h1>
+
+    <!-- give a link to Google maps, for fun -->
+    <h2>
+      <a href="https://www.google.com/maps/?ll={{city.latitude}},{{city.longitude}}"
+         target="_blank"
+         title="location">{{city.latitude}},{{city.longitude}}
+      </a>
+    </h2>
+
+    <dl>
+      <dt>Population:</dt>
+      <dd>{{ city.population }}</dd>
+
+      <dt>Country:</dt>
+      <dd>{{ city['country code'] }}
+    </dl>
+
+    {% if neighbors %}
+    <div>
+    <p>
+      {{ neighbors|length }} nearest neighbors:
+    </p>
+    <table>
+      <tr><th>Neighbor</th><th>Distance (km)</th></tr>
+      {% for neighbor in neighbors %}
+      <tr>
+        <td><a href="/{{ neighbor.geoid }}">{{ neighbor.name }}</a></td>
+        <td>{{ neighbor.distance }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% endif %}
+  </body>
+</html>
